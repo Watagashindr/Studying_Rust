@@ -1,5 +1,8 @@
 
 use std::thread;
+use futures::executor;
+
+
 
 static GENERAL_ERROR_MESSAGE: &str = "General error occurred";
 
@@ -36,6 +39,27 @@ impl Drop for Droppable {
     }
 }
 
+struct User {
+    //何かしら
+}
+
+struct UserId(u32);
+
+struct Db{}
+
+impl Db{
+    async fn find_by_user_id(&self, user_id: UserId) -> Option<User> {
+        //DB関連接続処理
+
+        return None;
+        todo!() //多分後で書かんけど書く！
+    }
+}
+async fn find_user_by_id(db: Db, user_id: UserId) -> Option<User> {
+    //dbはデータベースへのアクセスを示すOption<User>を返すものとする
+    db.find_by_user_id(user_id).await
+}
+
 fn main() {
 
 
@@ -65,7 +89,7 @@ fn main() {
     let mut makethread2 = Vec::new();
 
     for x in 0..10 {
-        makethread2.push(thread::spawn(|| {
+        makethread2.push(thread::spawn(move || {
             println!("Hello world:{}",x);
         }));
     }
@@ -73,5 +97,8 @@ fn main() {
     for thread in makethread2 {
         let _ = thread.join();
     }
+
+    //Send&Sync
+    executor::block_on(find_user_by_id(Db {},UserId(1)));
 
 }
