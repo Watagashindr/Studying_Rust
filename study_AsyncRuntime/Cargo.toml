@@ -1,0 +1,10 @@
+[package]
+name = "study_AsyncRuntime"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-trait = "0.1.92"
+smol = "2.0.2"
+smol-macros = "0.1.1"
+tokio = { version = "1.54.1", features = ["full"] }
