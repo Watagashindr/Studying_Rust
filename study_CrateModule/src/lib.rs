@@ -1,2 +1,2 @@
 pub mod module_a;
-mod module_b;
+pub mod module_b;
